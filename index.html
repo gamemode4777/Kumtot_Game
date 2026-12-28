@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מתן והכומתות</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#364221">
+<meta name="description" content="משחק איסוף הכומתות של קורס איסוף 2026">
+<meta property="og:type" content="website">
+<meta property="og:title" content="מתן והכומתות">
+<meta property="og:description" content="משחק איסוף הכומתות של קורס איסוף 2026">
+<meta property="og:url" content="https://gamemode4777.github.io/Kumtot_Game/">
+<meta property="og:image" content="https://gamemode4777.github.io/Kumtot_Game/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+html,body{height:100%;margin:0}
+body{display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:0 20px;background:#364221;color:#fff;font:22px/1.35 "Arial Hebrew",Arial,sans-serif}
+h1{margin:0;font-size:clamp(40px,12vw,68px);line-height:1;color:#ffd45e}
+p{margin:0}
+a{display:inline-block;padding:14px 26px;border-radius:8px;background:#b8202f;color:#fff;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>מתן והכומתות</h1>
+<p id="t" role="status">עוברים למשחק...</p>
+<a id="a" href="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/" hidden>כניסה למשחק</a>
+<noscript><a href="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/">כניסה למשחק</a></noscript>
+<script>
+/* The permanent address of the game. The game's repository gets a new name with every big version, and its page moves with it.
+   First try the last known name. If that page is gone, ask GitHub what the repository is called now: its number never changes. */
+const NAME='matan-veakumtot-Alpha-v0.3',REPO=1515595479,KEY='kumtot-name';
+const base=location.protocol==='file:'?'https://gamemode4777.github.io/':location.origin+'/',url=n=>base+encodeURIComponent(n)+'/',
+  wait=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(no,ms))]),
+  alive=n=>wait(fetch(url(n),{method:'HEAD',cache:'no-store'}),6000).then(r=>r.ok);
+const go=n=>{try{localStorage[KEY]=n}catch(e){}location.replace(url(n)+location.search)};
+const stuck=t=>{document.getElementById('t').textContent=t;const a=document.getElementById('a');a.href=url(NAME)+location.search;a.hidden=false};
+(async()=>{
+  let saved=null;try{saved=localStorage[KEY]}catch(e){}
+  try{
+    for(const n of new Set([saved,NAME]))if(n&&await alive(n))return go(n);
+    const r=await wait(fetch('https://api.github.com/repositories/'+REPO),8000),j=await r.json();
+    if(j.name&&await alive(j.name))return go(j.name);
+    stuck('המשחק סגור כרגע. מנסים שוב עוד מעט.');
+  }catch(e){stuck('לא הצלחנו להגיע למשחק. בודקים את האינטרנט ומנסים שוב.')}
+})();
+</script>
+</body>
+</html>

@@ -38,8 +38,9 @@ const stuck=t=>{document.getElementById('t').textContent=t;const a=document.getE
   let saved=null;try{saved=localStorage[KEY]}catch(e){}
   try{
     for(const n of new Set([saved,NAME]))if(n&&await alive(n))return go(n);
-    const r=await wait(fetch('https://api.github.com/repositories/'+REPO),8000),j=await r.json();
-    if(j.name&&await alive(j.name))return go(j.name);
+    for(const q of['repositories/'+REPO,'repos/gamemode4777/'+NAME]){ /* the second one also answers with the new name */
+      const j=await wait(fetch('https://api.github.com/'+q),8000).then(r=>r.json()).catch(()=>({}));
+      if(j.name&&await alive(j.name))return go(j.name)}
     stuck('המשחק סגור כרגע. מנסים שוב עוד מעט.');
   }catch(e){stuck('לא הצלחנו להגיע למשחק. בודקים את האינטרנט ומנסים שוב.')}
 })();

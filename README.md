@@ -1,4 +1,4 @@
-# מתן והכומתות
+# משחק הכומתות
 
 הקישור הקבוע למשחק: https://gamemode4777.github.io/Kumtot_Game/
 

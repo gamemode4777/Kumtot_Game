@@ -23,12 +23,12 @@ a{display:inline-block;padding:14px 26px;border-radius:8px;background:#b8202f;co
 <body>
 <h1>משחק הכומתות</h1>
 <p id="t" role="status">עוברים למשחק...</p>
-<a id="a" href="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/" hidden>כניסה למשחק</a>
-<noscript><a href="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/">כניסה למשחק</a></noscript>
+<a id="a" href="https://gamemode4777.github.io/kumta-battle/" hidden>כניסה למשחק</a>
+<noscript><a href="https://gamemode4777.github.io/kumta-battle/">כניסה למשחק</a></noscript>
 <script>
 /* The permanent address of the game. The game's repository gets a new name with every big version, and its page moves with it.
    First try the last known name. If that page is gone, ask GitHub what the repository is called now: its number never changes. */
-const NAME='matan-veakumtot-Alpha-v0.3',REPO=1515595479,KEY='kumtot-name';
+const NAME='kumta-battle',REPO=1515595479,KEY='kumtot-name';
 const base=location.protocol==='file:'?'https://gamemode4777.github.io/':location.origin+'/',url=n=>base+encodeURIComponent(n)+'/',
   wait=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(no,ms))]),
   alive=n=>wait(fetch(url(n),{method:'HEAD',cache:'no-store'}),6000).then(r=>r.ok);
